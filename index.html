@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Senja - Nikmati Setiap Tegukan</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-amber-50 text-stone-800 antialiased">
+
+    <nav class="fixed top-0 left-0 right-0 bg-stone-900/95 text-white backdrop-blur-md z-[100] shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
+            <a href="#" class="text-lg md:text-xl font-bold tracking-wider text-amber-400">
+                <i class="fa-solid fa-mug-hot mr-1.5"></i>KOPI SENJA
+            </a>
+            
+            <div class="hidden md:flex space-x-8 font-medium items-center">
+                <a href="#home" class="hover:text-amber-400 transition">Beranda</a>
+                <a href="#about" class="hover:text-amber-400 transition">Tentang Kami</a>
+                <a href="#menu" class="hover:text-amber-400 transition">Menu</a>
+                <a href="#contact" class="hover:text-amber-400 transition">Kontak</a>
+                <button type="button" class="text-white hover:text-amber-400 transition cursor-pointer" id="search-btn-desktop" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-4 md:hidden">
+                <button type="button" class="text-white hover:text-amber-400 text-lg focus:outline-none p-2 cursor-pointer" id="search-btn-mobile" aria-label="Search Mobile">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button type="button" class="text-xl text-white focus:outline-none p-2 cursor-pointer" id="menu-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="hidden bg-stone-800 text-center py-3 space-y-3 md:hidden shadow-inner w-full" id="mobile-menu">
+            <a href="#home" class="block py-2 hover:text-amber-400 text-sm">Beranda</a>
+            <a href="#about" class="block py-2 hover:text-amber-400 text-sm">Tentang Kami</a>
+            <a href="#menu" class="block py-2 hover:text-amber-400 text-sm">Menu</a>
+            <a href="#contact" class="block py-2 hover:text-amber-400 text-sm">Kontak</a>
+        </div>
+    </nav>
+
+
+    <div id="search-overlay" style="display: none;" class="fixed inset-0 w-screen h-screen bg-stone-950/80 backdrop-blur-md z-[999] flex items-center justify-center p-4">
+        <div class="bg-stone-900 border border-stone-700 w-full max-w-md p-6 rounded-2xl shadow-2xl relative">
+            <button type="button" id="close-search" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl focus:outline-none cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-amber-400 font-bold text-lg mb-4"><i class="fa-solid fa-magnifying-glass mr-2"></i>Cari Kopi Favoritmu</h3>
+            <div class="relative">
+                <input type="text" id="search-input" class="w-full bg-stone-800 text-white pl-4 pr-12 py-2.5 rounded-xl border border-stone-600 focus:outline-none focus:border-amber-500 text-sm" placeholder="Ketik espresso, latte, atau lainnya...">
+                <button type="button" id="submit-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-500 hover:text-amber-400 cursor-pointer">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <section id="home" class="hero-bg h-screen flex items-center relative px-4">
+        <div class="max-w-6xl mx-auto text-white w-full z-10 pt-12">
+            <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-3 leading-tight">
+                Awali Harimu dengan <br><span class="text-amber-400">Secangkir Kehangatan</span>
+            </h1>
+            <p class="text-sm sm:text-base md:text-xl mb-6 max-w-md text-stone-300 leading-relaxed">
+                Dibuat dari biji kopi pilihan nusantara yang dipanggang dengan cinta untuk menghasilkan cita rasa yang tak terlupakan.
+            </p>
+            <a href="#menu" class="bg-amber-500 hover:bg-amber-600 text-stone-900 text-sm sm:text-base font-bold px-6 py-2.5 sm:px-8 sm:py-3 rounded-full transition inline-block shadow-lg">
+                Lihat Menu <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+            </a>
+        </div>
+    </section>
+
+
+    <section id="about" class="py-12 md:py-20 max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-6 md:gap-12 items-center">
+        <div class="order-2 md:order-1">
+            <span class="text-amber-600 font-bold uppercase tracking-widest text-xs md:text-sm block mb-1">Cerita Kami</span>
+            <h2 class="text-2xl md:text-4xl font-bold text-stone-900 mb-4 leading-tight">Menyediakan Kopi Berkualitas Sejak 2024</h2>
+            <p class="text-stone-600 text-sm md:text-base mb-3 leading-relaxed">
+                Kopi Senja bermula dari hasrat sederhana untuk membagikan keindahan rasa kopi lokal Indonesia. Kami bekerja sama langsung dengan petani lokal untuk memastikan kualitas terbaik.
+            </p>
+            <p class="text-stone-600 text-sm md:text-base mb-4 leading-relaxed">
+                Lebih dari sekadar tempat minum kopi, kami menciptakan ruang nyaman bagi Anda untuk berbagi cerita, bekerja, atau sekadar bersantai.
+            </p>
+        </div>
+        <div class="order-1 md:order-2">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop" alt="Coffee Shop" class="rounded-xl shadow-xl max-h-64 md:max-h-full w-full object-cover">
+        </div>
+    </section>
+
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="py-12 md:py-20 bg-stone-900 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-6 md:mb-10">
+                <span class="text-amber-400 font-bold uppercase tracking-widest text-xs md:text-sm block mb-1">Menu Favorit</span>
+                <h2 class="text-2xl md:text-4xl font-bold">Eksplorasi Rasa Kopi Kami</h2>
+            </div>
+
+            <!-- TOMBOL KATEGORI: GRID 2x2 DI HP, 1x4 DI LAPTOP -->
+<div class="grid grid-cols-2 md:flex md:flex-row justify-center gap-2 max-w-md mx-auto px-4 mb-8">
+    <button data-filter="all" class="btn-category bg-amber-500 text-stone-900 font-bold py-2 px-3 rounded-full text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer text-center">
+        Semua
+    </button>
+    <button data-filter="coffee" class="btn-category bg-stone-800 text-stone-300 font-semibold border border-stone-700 py-2 px-3 rounded-full text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer text-center">
+        Coffee
+    </button>
+    <button data-filter="non-coffee" class="btn-category bg-stone-800 text-stone-300 font-semibold border border-stone-700 py-2 px-3 rounded-full text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer text-center">
+        Non-Coffee
+    </button>
+    <button data-filter="makanan" class="btn-category bg-stone-800 text-stone-300 font-semibold border border-stone-700 py-2 px-3 rounded-full text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer text-center">
+        Makanan
+    </button>
+</div>
+            <!-- Menu Grid 3 Kolom -->
+            <div id="menu-container" class="grid grid-cols-3 gap-2 sm:gap-6">
+                
+                <!-- === KATEGORI: COFFEE === -->
+
+                <!-- Item 1 - Espresso -->
+                <div data-name="espresso" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600&auto=format&fit=crop" alt="Espresso" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Espresso</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 15k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Kopi murni pekat dari arabika pilihan.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 - Frappe -->
+                <div data-name="aren latte" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi 5.jpg" alt="Kopi Susu Gula Aren" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Frappe</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 20k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">bubuk kopi instan, es batu, gula, air, dan tambahan lain seperti gula aren.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 - Cappuccino -->
+                <div data-name="cappuccino" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=600&auto=format&fit=crop" alt="Cappuccino" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Cappuccino</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 22k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Keseimbangan espresso & foam susu tebal.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 4 - Americano -->
+                <div data-name="americano" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi 4.jpg" alt="Americano" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Americano</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Espresso murni dengan tambahan air panas segar.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 5 - Macchiato -->
+                <div data-name="caramel macchiato" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi 1.jpg" alt="Caramel Macchiato" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Macchiato</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Susu manis berbusa dengan espresso dan sirup karamel.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                 <!-- Item 6 - Mocha -->
+                <div data-name="caramel macchiato" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi 2.jpg" alt="Caramel Macchiato" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Mocha</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">mocha adalah jenis kopi yang memadukan kopi dengan coklat panas.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                 <!-- Item 7 - Flat White -->
+                <div data-name="caramel macchiato" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi 3.jpg" alt="Caramel Macchiato" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Flat White</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Kopi ini sebenarnya adalah salah satu variasi dari cappuccino. </p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                 <!-- Item 8 - kopi hitam -->
+                <div data-name="caramel macchiato" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi hitam.jpg" alt="Caramel Macchiato" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">kopi hitam</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Hitam pekat, jujur, dan menenangkan. Seduhan biji kopi pilihan untuk kamu yang menghargai cita rasa asli kopi pahit di kala senja.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+                 <!-- Item 9 - Cold Brew -->
+                <div data-name="caramel macchiato" data-category="coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/kopi 6.jpg" alt="Caramel Macchiato" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Cold Brew</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">minuman kopi ini punya rasa yang ringan, segar, dan rendah asam.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- === KATEGORI: NON-COFFEE === -->
+
+                <!-- Item 10 - Matcha Latte -->
+                <div data-name="matcha latte" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600&auto=format&fit=crop" alt="Matcha Latte" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Matcha Latte</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 22k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Teh hijau jepang premium dengan susu segar.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 11 - Es Cokelat -->
+                <div data-name="es cokelat" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?q=80&w=600&auto=format&fit=crop" alt="Es Cokelat" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Es Cokelat</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Cokelat premium kental disajikan dingin manis.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 12 - Taro Latte -->
+                <div data-name="taro latte" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?q=80&w=600&auto=format&fit=crop" alt="Taro Latte" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Taro Latte</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 20k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Perpaduan talas manis ungu lembut dengan susu.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 13 - Es Lemon Tea -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Lemon Tea</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Teh segar dengan perasan lemon asli penambah energi.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 14 - Smoothies -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 1.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Smoothies</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">disediakan dalam berbagai varian rasa buah seperti pisang, strawberry, blueberry, manga, kiwi, dan apel.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 15 - Milk Tea -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-cofffe 2.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Milk Tea</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Gabungan dari teh dan susu serta dapat ditambahkan es batu. Untuk toppingnya, bisa ditambahkan boba dan jelly.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 16 - Jus Buah-->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 4.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Jus Buah</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Jus buah segar adalah salah satu pilihan terbaik untuk disediakan sebagai menu di cafe.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 17 - Mocktail -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 5.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Mocktail</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">minuman yang dibuat mirip dan meniru rasa dan tampilan cocktail namun tidak menggunakan bahan minuman beralkohol.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 18 - Es Lemon Tea -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Lemon Tea</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Teh segar dengan perasan lemon asli penambah energi.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 18 - Variant Ice Tea -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 6.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Variant Ice Tea</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">ce tea ini mencakup variasi minuman teh yang disajikan dingin. Jenis minuman ini memang terbilang sederhana namun populer untuk menu cafe.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div><!-- Item 18 - Smoothies -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 7.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Smoothies</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">pilihan alternatif untuk menu minuman dengan bahan buah-buahan yang menyegarkan dan tetap kaya akan kandungan nutrisi.</p>
+                        </div>
+                       <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 18 - Ice Drink -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 8.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Ice Drink</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">minuman yang dicampur dengan es batu. hampir semua jenis minuman cocok disajikan dengan cara ini.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 18 - Fruit Tea -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 9.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Fruit Tea</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">salah satu minuman yang cukup favorit di restoran, karena rasanya yang terbilang aman untuk selera kebanyakan orang.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                 <!-- Item 18 - Fruit Juice -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-coffe 10.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Fruit Juice</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug"> dibuat dengan cara menghaluskan buah asli dengan cara ditekan pada mesin jus otomatis, sehingga diperoleh sari buah segar.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div> <!-- Item 18 - Flavoured Soda -->
+                <div data-name="lemon tea" data-category="non-coffee" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/non-cofffe 11.jpg" alt="Lemon Tea" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Flavoured Soda</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 12k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">minuman dengan sensasi segar dan menyehatkan.</p>
+                        </div>
+                        <button type="button" data-wa-link="https://wa.me/6281228842642?text=Halo%20Kopi%20Senja,%20saya%20mau%20beli%20Cold%20Brew" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow-md">
+                        Beli
+                        </button>
+                    </div>
+                </div>
+                
+                
+                <!-- === KATEGORI: MAKANAN === -->
+
+                <!-- Item 19 - Nachos -->
+                <div data-name="croissant" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 9.jpg" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Nachos</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">keripik jagung yang menyehatkan dan kaya rasa, dengan rasa manis, asin, gurih dan pedas. </p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 19 - Crispy Chiken -->
+                <div data-name="croissant" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 10.jpg" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Crispy Chiken</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Snack ini disajikan dengan taburan bumbu berbagai macam rasa seperti barbeque, rumput laut.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 19 - Martabak Mie / Omelet Mie -->
+                <div data-name="croissant" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 12.jpg" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Martabak Mie / Omelet Mie</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">makanan jadul yang dulu sempat booming pada era nya. Memiliki bahan utama mie dan telur.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 19 - Croissant Butter -->
+                <div data-name="croissant" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 1.jpg" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Croissant</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 25k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Pastry mentega renyah ala prancis pendamping kopi.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 20 - Chicken Finger -->
+                <div data-name="french fries" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 8.jpg" alt="French Fries" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Chicken Fingers</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 15k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">makanan ini memiliki rasa yang lezat dan penampilan yang menawan. </p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 21 - Roti Bakar Cokelat Keju -->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?q=80&w=600&auto=format&fit=crop" alt="Roti Bakar" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Roti Bakar</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Roti panggang lembut dengan selects cokelat melimpah.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+                <!-- Item 22 - Cinnamon Roll -->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 2.jpg" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Cinnamon Roll</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Rroti campuran gula, mentega, dan kayu manis.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div><!-- Item 23 - Sandwich (Roti Lapis) -->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/mkanan 3.jpg" alt="Roti Bakar" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Sandwich (Roti Lapis)</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">disajikan dengan berbagai variasi rasa dan isi..</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div><!-- Item 24 - Potato Wedges -->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 4.jpg" alt="Roti Bakar" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Potato Wedges</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">disajikan dengan berbagai macam saus seperti saus tomat, saus barbekyu, mayones, atau saus pedas untuk meningkatkan rasa dan kenikmatannya.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div><!-- Item 25 - Beef Bowl -->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 5.jpg" alt="Roti Bakar" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Beef Bowl</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Terbuat dari daging sapi yang dimasak dengan bumbu khas salah satunya adalah saus teriyaki.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div><!-- Item 26 - Pasta-->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 6.jpg" alt="Roti Bakar" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate">Pasta</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">disediakan dalam berbagai varian mulai dari carbonara hingga fettuccine alfredo.</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div><!-- Item 27 -  Onion Ring -->
+                <div data-name="roti bakar" data-category="makanan" class="product-item bg-stone-800 rounded-xl overflow-hidden shadow-md border border-stone-700 flex flex-col justify-between">
+                    <img src="img/makanan 7.jpg" alt="Roti Bakar" class="h-20 sm:h-48 w-full object-cover">
+                    <div class="p-2 sm:p-5 flex flex-col flex-grow justify-between">
+                        <div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-1">
+                                <h3 class="text-xs sm:text-lg font-bold truncate"> Onion Ring</h3>
+                                <span class="text-amber-400 text-[10px] sm:text-base font-bold">Rp 18k</span>
+                            </div>
+                            <p class="text-stone-400 text-[9px] sm:text-xs mb-3 line-clamp-2 md:line-clamp-none leading-snug">Onion ring terbuat dari bawang bombay yang digoreng..</p>
+                        </div>
+                        <button type="button" class="btn-buy-product w-full text-center bg-amber-500 hover:bg-amber-600 text-stone-900 text-[10px] sm:text-sm font-semibold py-1.5 px-1 rounded-md transition block mt-auto cursor-pointer shadow">
+                            Beli
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    </section>
+
+            </div>
+        </div>
+    </section>
+
+
+    <div id="order-modal" style="display: none;" class="fixed inset-0 w-screen h-screen bg-stone-950/80 backdrop-blur-sm z-[999] flex items-center justify-center p-4">
+        <div class="bg-stone-900 border border-stone-700 w-full max-w-md p-5 rounded-2xl shadow-2xl relative text-white">
+            <button type="button" id="close-order" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl focus:outline-none cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-amber-400 font-bold text-lg mb-4"><i class="fa-solid fa-cart-shopping mr-2"></i>Detail Pemesanan</h3>
+            
+            <div class="bg-stone-800 p-3 rounded-xl border border-stone-700 mb-4 flex justify-between items-center">
+                <div>
+                    <h4 id="modal-product-name" class="font-bold text-base text-amber-100">-</h4>
+                    <p id="modal-product-price-text" class="text-xs text-stone-400">Harga: Rp 0</p>
+                </div>
+                <div class="flex items-center space-x-3 bg-stone-900 px-3 py-1.5 rounded-lg border border-stone-600">
+                    <button type="button" id="btn-minus" class="text-amber-400 hover:text-amber-300 font-bold px-1 focus:outline-none cursor-pointer">-</button>
+                    <span id="order-qty" class="font-bold text-sm min-w-[15px] text-center">1</span>
+                    <button type="button" id="btn-plus" class="text-amber-400 hover:text-amber-300 font-bold px-1 focus:outline-none cursor-pointer">+</button>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mb-4 px-1">
+                <span class="text-sm text-stone-300">Total Pembayaran:</span>
+                <span id="modal-total-price" class="text-lg font-bold text-amber-400">Rp 0</span>
+            </div>
+
+            <form id="whatsapp-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-300 mb-1">Metode Pembayaran</label>
+                    <select id="payment-method" class="w-full bg-stone-800 text-white px-3 py-2 rounded-xl border border-stone-600 text-sm focus:outline-none focus:border-amber-500">
+                        <option value="Transfer">Transfer (Kirim ke Rumah)</option>
+                        <option value="COD">COD (Bayar di Tempat)</option>
+                        <option value="Ambil di Kedai">Ambil Sendiri di Kedai</option>
+                    </select>
+                </div>
+
+                <div id="address-field" style="display: block;">
+                    <label class="block text-xs font-semibold text-amber-400 mb-1">Alamat Lengkap Pengiriman</label>
+                    <textarea id="customer-address" rows="2" class="w-full bg-stone-800 text-white px-3 py-2 rounded-xl border border-stone-600 text-sm focus:outline-none focus:border-amber-500 placeholder-stone-500" placeholder="Tulis jalan, nomor rumah, RT/RW, atau detail patokan..."></textarea>
+                </div>
+
+                <button type="button" id="btn-submit-order" class="w-full bg-amber-500 hover:bg-amber-600 text-stone-900 font-bold py-2.5 px-4 rounded-xl text-sm transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer mt-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Kirim Pesanan ke WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <section id="contact" class="py-12 md:py-20 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-8 md:mb-16">
+            <span class="text-amber-600 font-bold uppercase tracking-widest text-xs md:text-sm block mb-1">Lokasi & Kontak</span>
+            <h2 class="text-2xl md:text-4xl font-bold text-stone-900">Mampir Ke Kedai Kami</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start max-w-6xl mx-auto px-4">
+
+    <div class="flex flex-col gap-6 w-full">
+        
+        <div class="flex items-start gap-4">
+            <div class="bg-amber-500 p-2 rounded-lg text-stone-900 flex items-center justify-center w-10 h-10 shrink-0 shadow-sm">
+                <i class="fas fa-map-marker-alt text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-stone-800 text-sm sm:text-base">Alamat Kedai</h4>
+                <p class="text-stone-600 font-medium text-xs sm:text-sm leading-relaxed text-left">
+                    Jl. Kopi Nikmat No. 45, Kota Malang, Jawa Timur
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+            <div class="bg-amber-500 p-2 rounded-lg text-stone-900 flex items-center justify-center w-10 h-10 shrink-0 shadow-sm">
+                <i class="fas fa-clock text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-stone-800 text-sm sm:text-base">Jam Operasional</h4>
+                <p class="text-stone-600 font-medium text-xs sm:text-sm text-left">
+                    Setiap Hari: 10.00 WIB – 22.00 WIB
+                </p>
+            </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+            <div class="bg-green-600 p-2 rounded-lg text-white flex items-center justify-center w-10 h-10 shrink-0 shadow-sm">
+                <i class="fab fa-whatsapp text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-stone-800 text-sm sm:text-base">Hubungi Kami</h4>
+                <a href="https://wa.me/6281228842642" target="_blank" class="text-stone-600 hover:text-green-600 font-medium transition text-xs sm:text-sm block text-left">
+                    +62 812-2884-2642
+                </a>
+            </div>
+        </div>
+
+        <!-- BAGIAN MEDIA SOSIAL (TULISAN FIX DI TENGAH UNTUK HP DAN LAPTOP) -->
+<div class="mt-6 w-full text-center">
+    
+    <!-- Menggunakan text-center murni agar di HP dan Laptop posisinya pas di tengah -->
+    <h4 class="font-bold text-stone-800 text-sm sm:text-base mb-3 text-center">Ikuti Kami di Media Sosial</h4>
+    
+    <!-- Grid tombol medsos tetap rapi -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 w-full">
+        <a href="#" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fab fa-instagram text-xs sm:text-sm"></i> Instagram
+        </a>
+        <a href="#" class="bg-blue-600 text-white py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fab fa-facebook text-xs sm:text-sm"></i> Facebook
+        </a>
+        <a href="#" class="bg-black text-white py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fab fa-twitter text-xs sm:text-sm"></i> Twitter
+        </a>
+        <a href="#" class="bg-stone-950 text-white py-2 px-1 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+            <i class="fab fa-tiktok text-xs sm:text-sm"></i> TikTok
+        </a>
+    </div>
+</div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 w-full">
+        <h3 class="text-base sm:text-lg font-bold text-stone-900 mb-4 text-left">Kirim Masukan</h3>
+        <form action="#" class="flex flex-col gap-4">
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1 text-left">Nama</label>
+                <input type="text" placeholder="Nama Anda" class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs sm:text-sm bg-stone-50 focus:outline-none focus:border-amber-500 transition">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1 text-left">Pesan</label>
+                <textarea rows="4" placeholder="Tulis pesan atau saran..." class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs sm:text-sm bg-stone-50 focus:outline-none focus:border-amber-500 transition resize-none"></textarea>
+            </div>
+            </form>
+    </div>
+
+</div>
+    </section>
+
+
+    <footer class="bg-stone-950 text-stone-500 py-6 text-center text-xs border-t border-stone-800 px-4">
+        <p>&copy; 2026 Kopi Senja. All Rights Reserved. Dibuat dengan <i class="fa-solid fa-heart text-red-500 mx-0.5"></i>.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
